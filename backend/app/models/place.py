@@ -17,6 +17,8 @@ class Place(Base):
     district = Column(String(120))
     lat = Column(Float)
     lng = Column(Float)
+    difficulty_level = Column(String(64))
+    duration = Column(String(64))
 
     def to_dict(self):
         return {
@@ -32,5 +34,7 @@ class Place(Base):
             "city": self.city,
             "district": self.district,
             "lat": self.lat,
-            "lng": self.lng
+            "lng": self.lng,
+            "difficulty_level": self.difficulty_level,
+            "duration": self.duration
         }

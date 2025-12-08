@@ -1,12 +1,14 @@
+import AdminLayout from "../components/AdminLayout";
 export default function Dashboard() {
     return (
-        <div style={{ padding: "20px" }}>
-            <h1>Admin Dashboard</h1>
-            <p>Hoş geldiniz! Yönetim paneline giriş yaptınız.</p>
-            <div className="text-3xl font-bold text-blue-500">
-                Tailwind çalışıyor 🎉
-            </div>
+        <AdminLayout>
+            <h1 className="text-3xl font-bold text-green-700">
+                Hoş Geldiniz 👋
+            </h1>
 
-        </div>
+            <p className="text-gray-700 mt-3">
+                Keşif platformu yönetim paneline giriş yaptınız.
+            </p>
+        </AdminLayout>
     );
 }
