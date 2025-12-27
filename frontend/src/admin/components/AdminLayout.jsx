@@ -1,7 +1,8 @@
+import { Outlet } from "react-router-dom";
 import AdminSidebar from "./AdminSidebar";
 import AdminNavbar from "./AdminNavbar";
 
-export default function AdminLayout({ children }) {
+export default function AdminLayout() {
     return (
         <div className="flex min-h-screen bg-[#f5f5f5]">
 
@@ -11,7 +12,7 @@ export default function AdminLayout({ children }) {
                 <AdminNavbar />
 
                 <div className="p-6">
-                    {children}
+                    <Outlet />
                 </div>
             </div>
 

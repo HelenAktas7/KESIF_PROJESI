@@ -1,4 +1,5 @@
 from sqlalchemy import Column, Integer, String, ForeignKey
+from sqlalchemy.orm import relationship
 from app.database.connection import Base
 
 class PlaceImage(Base):
@@ -7,6 +8,8 @@ class PlaceImage(Base):
     id = Column(Integer, primary_key=True)
     place_id = Column(Integer, ForeignKey("places.id"))
     image_url = Column(String(255), nullable=False)
+
+    place = relationship("Place", back_populates="images")
 
     def to_dict(self):
         return {

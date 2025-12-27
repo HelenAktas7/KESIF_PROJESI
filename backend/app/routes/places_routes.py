@@ -3,6 +3,8 @@ from app.database.connection import get_session
 from app.models.place import Place
 from app.utils.auth_middleware import admin_required
 from app.services.place_service import create_place
+from app.models.route import Route
+
 bp = Blueprint("places", __name__)
 
 @bp.route("/", methods=["GET"])
@@ -10,25 +12,44 @@ def places_list():
     session = get_session()
     try:
         q = session.query(Place)
-        city = request.args.get("city")
+
+        city_id = request.args.get("city_id")
         category_id = request.args.get("category_id")
-        if city:
-            q = q.filter(Place.city.ilike(f"%{city}%"))
+
+        if city_id:
+            q = q.filter(Place.city_id == int(city_id))
+
         if category_id:
             q = q.filter(Place.category_id == int(category_id))
+
         rows = q.all()
-        return jsonify({"success": True, "places": [r.to_dict() for r in rows]}), 200
+        return jsonify({
+            "success": True,
+            "places": [r.to_dict() for r in rows]
+        }), 200
     finally:
         session.close()
-@bp.route("/admin/places", methods=["POST"])
-@admin_required
-def admin_create_place():
-    data = request.json
+@bp.route("/routes/<int:route_id>", methods=["GET"])
+def route_detail(route_id):
+    session = get_session()
+    route = session.query(Route).get(route_id)
 
-    try:
-        place = create_place(data)
-        return jsonify({"success": True, "place": place.to_dict()}), 201
+    if not route:
+        return jsonify({"error": "Not found"}), 404
 
-    except Exception as e:
-        print("Place create error:", e)
-        return jsonify({"success": False, "message": str(e)}), 400
+    return jsonify({
+        "id": route.id,
+        "title": route.title,
+        "description": route.description,
+        "days": route.days,
+        "places": [
+            {
+                "id": rp.place.id,
+                "title": rp.place.title,
+                "lat": rp.place.lat,
+                "lng": rp.place.lng
+            }
+            for rp in route.places
+        ]
+    })
+
