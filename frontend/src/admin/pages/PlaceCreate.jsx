@@ -8,20 +8,13 @@ export default function PlaceCreate() {
     const [form, setForm] = useState({
         title: "",
         description: "",
-        history_text: "",
         city_id: "",
-        district: "",
         category_id: "",
-        price: "",
-        open_time: "",
-        close_time: "",
-        closed_day: "",
-        difficulty_level: "",
-        duration: "",
         lat: "",
         lng: "",
         photos: []
     });
+
 
 
     const handleChange = (e) => {
@@ -50,6 +43,7 @@ export default function PlaceCreate() {
                 fd.append(key, form[key]);
             }
         });
+
 
         form.photos.forEach((photo) => {
             fd.append("photos", photo);

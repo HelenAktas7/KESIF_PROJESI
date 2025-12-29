@@ -1,7 +1,9 @@
 import SectionTitle from "../shared/SectionTitle";
 import ImageCard from "../shared/ImageCard";
+import { useNavigate } from "react-router-dom";
 
 export default function FeaturedPlaces({ places = [] }) {
+    const navigate = useNavigate();
     if (places.length === 0) return null;
 
     return (
@@ -13,14 +15,34 @@ export default function FeaturedPlaces({ places = [] }) {
                     subtitle="Türkiye'nin en güzel yönlerine hoş geldiniz."
                 />
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {places.map(place => (
-                        <ImageCard
-                            key={place.id}
-                            image={place.photos?.[0]?.url}
-                            title={place.title}
-                        />
-                    ))}
+                <div className="relative mt-12">
+                    <div
+                        className="
+                            flex gap-6 overflow-x-auto
+                            scrollbar-hide
+                            snap-x snap-mandatory
+                            pb-4
+                        "
+                    >
+                        {places.map(place => (
+                            <div
+                                key={place.id}
+                                onClick={() => navigate(`/places/${place.id}`)}
+                                className="
+                                    min-w-[260px] sm:min-w-[300px] lg:min-w-[320px]
+                                    snap-start
+                                    cursor-pointer
+                                    transform transition
+                                "
+                            >
+                                <ImageCard
+                                    image={place.photos?.[0]?.url}
+                                    title={place.title}
+                                    label={place.city_name || place.district}
+                                />
+                            </div>
+                        ))}
+                    </div>
                 </div>
 
             </div>

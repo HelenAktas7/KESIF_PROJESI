@@ -3,7 +3,7 @@ import HistoryCard from "./HistoryCard";
 
 export default function HistorySection({ places = [] }) {
 
-    // 🔑 BACKEND → FRONTEND DÖNÜŞÜM (en kritik kısım)
+
     const items = places.slice(0, 5).map(p => ({
         id: p.id,
         title: p.title,

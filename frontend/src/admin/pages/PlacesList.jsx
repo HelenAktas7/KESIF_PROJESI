@@ -7,14 +7,14 @@ export default function PlacesList() {
     const [params] = useSearchParams();
 
     const categoryId = params.get("category_id");
-    const cityId = params.get("city_id"); // 🔹 EKLENDİ
+    const cityId = params.get("city_id");
 
     useEffect(() => {
         let url = "http://localhost:5000/admin/places";
-        const query = []; // 🔹 EKLENDİ
+        const query = [];
 
         if (categoryId) query.push(`category_id=${categoryId}`);
-        if (cityId) query.push(`city_id=${cityId}`); // 🔹 EKLENDİ
+        if (cityId) query.push(`city_id=${cityId}`);
 
         if (query.length > 0) {
             url += "?" + query.join("&");

@@ -3,6 +3,11 @@ import "leaflet/dist/leaflet.css";
 
 import Home from "./pages/Home";
 import PlaceDetail from "./PlaceDetail";
+import Explore from "./pages/Explore";
+import RoutesPage from "./pages/Routes";
+import RouteDetail from "./pages/RouteDetail";
+import About from "./pages/About";
+
 
 import PublicLayout from "./components/PublicLayout";
 import ScrollToTop from "./components/ScrollToTop";
@@ -18,10 +23,6 @@ import PlaceEdit from "./admin/pages/PlaceEdit";
 import Categories from "./admin/pages/Categories";
 import CategoryEdit from "./admin/pages/CategoryEdit";
 import Cities from "./admin/pages/Cities";
-import Explore from "./pages/Explore";
-
-
-
 
 function App() {
   return (
@@ -29,11 +30,13 @@ function App() {
       <ScrollToTop />
 
       <Routes>
-
         <Route element={<PublicLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/explore" element={<Explore />} />
           <Route path="/places/:id" element={<PlaceDetail />} />
+          <Route path="/routes" element={<RoutesPage />} />
+          <Route path="/routes/:id" element={<RouteDetail />} />
+          <Route path="/about" element={<About />} />
 
         </Route>
 

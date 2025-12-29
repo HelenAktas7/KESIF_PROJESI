@@ -48,7 +48,7 @@ export default function Hero() {
             className="relative min-h-screen bg-cover bg-center transition-all duration-700"
             style={{ backgroundImage: `url(${current.image})` }}
         >
-            <div className="absolute inset-0 bg-black/40" />
+            <div className="absolute inset-0 bg-black/5" />
 
             <div className="relative z-10 min-h-screen flex items-center">
                 <div className="max-w-7xl mx-auto px-6">

@@ -2,7 +2,7 @@ from flask import Blueprint, jsonify
 from app.database.connection import get_session
 from app.models.place import Place
 from app.models.category import Category
-from sqlalchemy.orm import joinedload
+from app.serializers.place_serializer import place_serializer
 
 bp = Blueprint("home_routes", __name__)
 
@@ -10,19 +10,20 @@ bp = Blueprint("home_routes", __name__)
 def home_data():
     session = get_session()
     try:
-        def places_by_category(code, limit=6):
+        def by_category(code, limit=8):
             return (
                 session.query(Place)
                 .join(Category, Category.id == Place.category_id)
-                .options(joinedload(Place.images))
                 .filter(Category.code == code)
                 .limit(limit)
                 .all()
             )
 
-        experiences = places_by_category("adventure")
-        history = places_by_category("history")
-        food = places_by_category("food")
+        experiences = by_category("adventure")
+        history = by_category("history")
+        food = by_category("food")
+        nature = by_category("nature")
+
 
         map_places = (
             session.query(Place)
@@ -31,9 +32,17 @@ def home_data():
         )
 
         return jsonify({
-            "experiences": [p.to_dict() for p in experiences],
-            "history": [p.to_dict() for p in history],
-            "food": [p.to_dict() for p in food],
+            "success": True,
+ 
+            "experiences": [place_serializer(p) for p in experiences],
+
+            "history": [place_serializer(p) for p in history],
+
+            "food": [place_serializer(p) for p in food],
+
+            "nature": [place_serializer(p) for p in nature],
+
+            
             "map_places": [
                 {
                     "id": p.id,
@@ -43,6 +52,5 @@ def home_data():
                 } for p in map_places
             ]
         })
-
     finally:
         session.close()

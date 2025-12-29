@@ -15,8 +15,13 @@ export default function Home() {
         fetch("http://localhost:5000/api/home")
             .then(res => res.json())
             .then(json => {
-                setData(json);
+                if (json.success === false) {
+                    setData(null);
+                } else {
+                    setData(json);
+                }
             })
+            .catch(() => setData(null))
             .finally(() => setLoading(false));
     }, []);
 
@@ -33,12 +38,9 @@ export default function Home() {
             <Hero />
             <IntroText />
 
-            <FeaturedPlaces />
-
+            <FeaturedPlaces places={data.nature} />
             <ExperienceSection places={data.experiences} />
-
             <HistorySection places={data.history} />
-
             <FoodSection places={data.food} />
 
             <section className="py-24 bg-gray-50">

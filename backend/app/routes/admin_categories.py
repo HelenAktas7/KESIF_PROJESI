@@ -72,11 +72,11 @@ def create_category():
     if not name:
         return jsonify({"error": "name zorunlu"}), 400
 
-    # code gönderilmezse otomatik üret
+  
     if not code:
         code = slugify(name)
 
-    # code benzersiz mi kontrol et
+   
     exists = session.query(Category).filter(Category.code == code).first()
     if exists:
         return jsonify({"error": "Bu kategori kodu zaten mevcut"}), 400

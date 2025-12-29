@@ -19,7 +19,12 @@ def register():
             return jsonify({"success": False, "message": "User already exists"}), 400
 
         hashed = hash_password(password)
-        user = User(username=username, password_hash=hashed)
+        user = User(
+    username=username,
+    password_hash=hashed,
+    role="admin" 
+)
+
         session.add(user)
         session.commit()
 

@@ -1,11 +1,14 @@
 from flask import Blueprint, request, jsonify
 from app.database.connection import get_session
 from app.models.place import Place
-from app.utils.geo import distance_km
+from app.serializers.place_serializer import place_serializer
 import math
+from sqlalchemy.orm import joinedload
 
 
 bp = Blueprint("public_places_routes", __name__)
+
+
 
 def haversine(lat1, lng1, lat2, lng2):
     R = 6371  # km
@@ -22,42 +25,46 @@ def haversine(lat1, lng1, lat2, lng2):
     c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
     return R * c
 
-
 @bp.route("/public/places/<int:place_id>", methods=["GET"])
 def get_place(place_id):
     session = get_session()
-    place = session.query(Place).get(place_id)
+    try:
+        place = session.query(Place).get(place_id)
+        if not place:
+            return jsonify({"success": False}), 404
 
-    if not place:
-        return jsonify({"success": False}), 404
-
-    images = place.images or []
-
-    return jsonify({
-    "success": True,
-    "place": {
-        **place.to_dict(),
-        "images": [img.image_url for img in images]
-    }
-})
-
+        return jsonify({
+            "success": True,
+            "place": place_serializer(place)
+        })
+    finally:
+        session.close()
 
 @bp.route("/public/places/map", methods=["GET"])
 def places_for_map():
     session = get_session()
-    places = session.query(Place).all()
+    try:
+        places = (
+            session.query(Place)
+            .filter(Place.lat.isnot(None), Place.lng.isnot(None))
+            .all()
+        )
 
-    return jsonify({
-        "places": [
-            {
-                "id": p.id,
-                "title": p.title,
-                "lat": p.lat,
-                "lng": p.lng
-            }
-            for p in places
-        ]
-    })
+        return jsonify({
+            "places": [
+                {
+                    "id": p.id,
+                    "title": p.title,
+                    "lat": p.lat,
+                    "lng": p.lng
+                }
+                for p in places
+            ]
+        })
+    finally:
+        session.close()
+
+
 
 @bp.route("/places", methods=["GET"])
 def list_places():
@@ -69,14 +76,16 @@ def list_places():
 
         q = session.query(Place)
 
-        # 1️⃣ ŞEHRE GÖRE
+    
         if city_id:
             places = q.filter(Place.city_id == int(city_id)).all()
             return jsonify({
-                "places": [p.to_dict() for p in places]
+                "success": True,
+                "places": [place_serializer(p) for p in places]
+
             })
 
-        # 2️⃣ KONUMA GÖRE (50 KM)
+   
         if lat and lng:
             user_lat = float(lat)
             user_lng = float(lng)
@@ -93,24 +102,23 @@ def list_places():
                 )
 
                 if dist <= 50:
-                    data = place.to_dict()
+                    data = place_serializer(place)
                     data["distance_km"] = round(dist, 1)
                     nearby.append(data)
 
             nearby.sort(key=lambda x: x["distance_km"])
 
             return jsonify({
+                "success": True,
                 "places": nearby
             })
 
-        # 3️⃣ HİÇ PARAMETRE YOK
+    
         places = q.all()
         return jsonify({
-            "places": [p.to_dict() for p in places]
+            "success": True,
+            "places": [place_serializer(p) for p in places]
         })
 
     finally:
         session.close()
-
-
-

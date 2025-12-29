@@ -25,15 +25,42 @@ export default function Explore() {
         }
 
         fetch(url)
-            .then(res => res.json())
-            .then(data => setPlaces(data.places || []));
+            .then(res => {
+                if (!res.ok) {
+                    return res.text().then(text => {
+                        console.error("PLACES API ERROR:", res.status, text);
+                        return null;
+                    });
+                }
+                return res.json();
+            })
+            .then(data => {
+                if (data && data.places) {
+                    setPlaces(data.places);
+                } else {
+                    setPlaces([]);
+                }
+            });
 
         fetch("http://localhost:5000/categories")
-            .then(res => res.json())
-            .then(data => setCategories(data.categories || []))
+            .then(res => {
+                if (!res.ok) {
+                    return res.text().then(text => {
+                        console.error("CATEGORIES API ERROR:", res.status, text);
+                        return null;
+                    });
+                }
+                return res.json();
+            })
+            .then(data => {
+                if (data && data.categories) {
+                    setCategories(data.categories);
+                }
+            })
             .finally(() => setLoading(false));
 
     }, [cityId, lat, lng]);
+
 
 
     const filteredPlaces = selectedCategory
@@ -46,12 +73,14 @@ export default function Explore() {
 
     return (
         <>
-            {/* FİLTRE BAR */}
-            <div className="sticky top-[64px] bg-white z-30 border-b">
-                <div className="max-w-7xl mx-auto px-6 py-4 flex gap-3 overflow-x-auto">
+
+            <div className="sticky top-[64px] z-30 bg-white border-b h-[72px] flex items-center">
+                <div className="max-w-7xl mx-auto px-6 flex gap-3 overflow-x-auto">
                     <button
                         onClick={() => setSelectedCategory(null)}
-                        className={`px-4 py-2 rounded-full ${selectedCategory === null ? "bg-black text-white" : "bg-gray-100"
+                        className={`px-4 py-2 rounded-full whitespace-nowrap ${selectedCategory === null
+                            ? "bg-black text-white"
+                            : "bg-gray-100"
                             }`}
                     >
                         Tümü
@@ -61,7 +90,9 @@ export default function Explore() {
                         <button
                             key={cat.id}
                             onClick={() => setSelectedCategory(cat.id)}
-                            className={`px-4 py-2 rounded-full whitespace-nowrap ${selectedCategory === cat.id ? "bg-black text-white" : "bg-gray-100"
+                            className={`px-4 py-2 rounded-full whitespace-nowrap ${selectedCategory === cat.id
+                                ? "bg-black text-white"
+                                : "bg-gray-100"
                                 }`}
                         >
                             {cat.name}
@@ -70,26 +101,78 @@ export default function Explore() {
                 </div>
             </div>
 
-            {/* KARTLAR */}
-            <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="h-[72px]" />
+
+            <div className="max-w-7xl mx-auto px-6 pb-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 {filteredPlaces.map(place => (
                     <div
                         key={place.id}
                         onClick={() => navigate(`/places/${place.id}`)}
                         className="
-              rounded-xl overflow-hidden shadow
-              hover:shadow-xl hover:-translate-y-1
-              transition-all duration-300 cursor-pointer
-            "
+                        group bg-white rounded-2xl overflow-hidden
+                        shadow-sm hover:shadow-xl
+                        transition-all duration-700
+                        hover:-translate-y-1 cursor-pointer
+                    "
                     >
-                        <img
-                            src={place.photos?.[0]?.url}
-                            alt={place.title}
-                            className="h-56 w-full object-cover transition-transform duration-300 hover:scale-105"
-                        />
+                        <div className="relative h-80 overflow-hidden">
 
-                        <div className="p-4">
-                            <div className="font-semibold">{place.title}</div>
+                            <img
+                                src={place.photos?.[0]?.url}
+                                alt={place.title}
+                                className="
+            w-full h-full object-cover
+            transition-transform duration-700
+            group-hover:scale-110
+        "
+                            />
+
+                            <div
+                                className="
+            absolute inset-0
+            bg-black/20
+            opacity-0
+            group-hover:opacity-100
+            transition-opacity duration-500
+            backdrop-blur-sm
+        "
+                            />
+
+                            <div
+                                className="
+            absolute inset-0
+            flex items-end pb-8 justify-center 
+            px-6
+            text-center
+            text-white
+            opacity-0
+            group-hover:opacity-100
+            transition-opacity duration-500
+        "
+                            >
+                                <p className="text-sm leading-relaxed">
+                                    {place.description
+                                        ? place.description.slice(0, 120) + "…"
+                                        : "Bu nokta Karadeniz’in keşfedilmeyi bekleyen özel duraklarından biridir."}
+                                </p>
+                            </div>
+
+                            <div
+                                className="
+            absolute top-3 left-3
+            bg-black/60 text-white text-xs
+            px-3 py-1 rounded-full
+            z-10
+        "
+                            >
+                                {place.district}
+                            </div>
+                        </div>
+
+                        <div className="p-5">
+                            <div className="font-semibold text-gray-900 mb-1">
+                                {place.title}
+                            </div>
                             <div className="text-sm text-gray-500">
                                 {place.distance_km
                                     ? `${place.distance_km} km uzaklıkta`
@@ -101,4 +184,6 @@ export default function Explore() {
             </div>
         </>
     );
+
+
 }

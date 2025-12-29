@@ -13,7 +13,7 @@ from app.routes.admin_cities import bp as admin_cities_bp
 from app.routes.admin_routes import bp as admin_routes_bp
 from app.routes.home_routes import bp as home_routes_bp
 from app.routes.public_cities import bp as public_cities_bp
-
+from app.routes.public_routes import bp as public_routes_bp
 
 
 
@@ -41,6 +41,7 @@ def create_app():
     app.register_blueprint(public_places_bp, url_prefix="/api")
     app.register_blueprint(home_routes_bp, url_prefix="/api")
     app.register_blueprint(public_cities_bp, url_prefix="/api")
+    app.register_blueprint(public_routes_bp, url_prefix="/api")
   
 
     @app.route("/health")

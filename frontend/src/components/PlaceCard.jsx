@@ -47,8 +47,8 @@ export default function PlaceCard({ place, isAdmin = false, onDelete }) {
     shadow-xl
     cursor-pointer
 
-    w-[520px]
-    min-w-[520px]   /* 🔴 KRİTİK */
+   w-[420px]
+min-w-[420px]   /* 🔴 KRİTİK */
     flex-shrink-0   /* 🔴 KRİTİK */
   "
         >
@@ -60,7 +60,7 @@ export default function PlaceCard({ place, isAdmin = false, onDelete }) {
                     alt={place.title}
                     className="
     w-full
-    h-72 md:h-80 lg:h-[22rem]
+    h-64 md:h-72 lg:h-[20rem]
     object-cover
     group-hover:blur-[2px]
     duration-300

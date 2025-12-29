@@ -1,11 +1,11 @@
 from flask import Blueprint, request, jsonify
 from app.database.connection import get_session
 from app.models.place import Place
-from app.utils.auth_middleware import admin_required
-from app.services.place_service import create_place
 from app.models.route import Route
+from app.serializers.place_serializer import place_serializer
 
 bp = Blueprint("places", __name__)
+
 
 @bp.route("/", methods=["GET"])
 def places_list():
@@ -23,33 +23,42 @@ def places_list():
             q = q.filter(Place.category_id == int(category_id))
 
         rows = q.all()
+
         return jsonify({
             "success": True,
-            "places": [r.to_dict() for r in rows]
+            "places": [place_serializer(p) for p in rows]  
         }), 200
+
     finally:
         session.close()
+
+
 @bp.route("/routes/<int:route_id>", methods=["GET"])
 def route_detail(route_id):
     session = get_session()
-    route = session.query(Route).get(route_id)
+    try:
+        route = session.query(Route).get(route_id)
 
-    if not route:
-        return jsonify({"error": "Not found"}), 404
+        if not route:
+            return jsonify({"success": False}), 404
 
-    return jsonify({
-        "id": route.id,
-        "title": route.title,
-        "description": route.description,
-        "days": route.days,
-        "places": [
-            {
-                "id": rp.place.id,
-                "title": rp.place.title,
-                "lat": rp.place.lat,
-                "lng": rp.place.lng
+        return jsonify({
+            "success": True,
+            "route": {
+                "id": route.id,
+                "title": route.title,
+                "description": route.description,
+                "days": route.days,
+                "places": [
+                    {
+                        "id": rp.place.id,
+                        "title": rp.place.title,
+                        "lat": rp.place.lat,
+                        "lng": rp.place.lng
+                    }
+                    for rp in route.places
+                ]
             }
-            for rp in route.places
-        ]
-    })
-
+        })
+    finally:
+        session.close()

@@ -56,7 +56,6 @@ export default function ExploreMap() {
                         }}
                     >
 
-                        {/* 🔹 HOVER BALONU (dashboard’daki gibi) */}
                         <Tooltip
                             direction="top"
                             offset={[0, -10]}
@@ -74,7 +73,6 @@ export default function ExploreMap() {
                             </div>
                         </Tooltip>
 
-                        {/* 🔹 İstersen popup da kalsın */}
                         <Popup>
                             <strong>{place.title}</strong><br />
                             Detaya git →

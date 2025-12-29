@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import logo from "../images/hero/logo.png";
-
 
 export default function PublicNavbar() {
     const [scrolled, setScrolled] = useState(false);
@@ -17,7 +15,6 @@ export default function PublicNavbar() {
 
     const isHome = location.pathname === "/";
     const forceSolid = !isHome;
-
     const solid = forceSolid || scrolled || hovered;
 
     return (
@@ -30,13 +27,29 @@ export default function PublicNavbar() {
             onMouseLeave={() => isHome && setHovered(false)}
         >
             <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-                {/*  Bu alan gecici olarak kapatıldı  <Link to="/" className="flex items-center">
-                    <img
-                        src={logo}
-                        alt="BlackSea Discovery"
-                        className="h-12"
-                    />
-                </Link> */}
+
+                <Link to="/" className="flex flex-col leading-tight select-none">
+                    <span
+                        className={`text-[11px] tracking-[0.35em] uppercase ${solid ? "text-gray-500" : "text-white/80"
+                            }`}
+                    >
+                        Discover
+                    </span>
+
+                    <span
+                        className={`text-[26px] font-bold ${solid ? "text-gray-900" : "text-white"
+                            }`}
+                    >
+                        BlackSea
+                    </span>
+
+                    <span
+                        className={`text-[11px] ${solid ? "text-gray-500" : "text-white/70"
+                            }`}
+                    >
+                        Created by the Black Sea Region
+                    </span>
+                </Link>
 
                 <nav className="flex items-center gap-7 text-sm font-medium">
                     <NavItem to="/" solid={solid}>Ana Sayfa</NavItem>
@@ -45,9 +58,6 @@ export default function PublicNavbar() {
                     <NavItem to="/about" solid={solid}>Hakkımızda</NavItem>
                 </nav>
 
-                <div className={`text-sm ${solid ? "text-gray-700" : "text-white/90"}`}>
-
-                </div>
             </div>
         </header>
     );

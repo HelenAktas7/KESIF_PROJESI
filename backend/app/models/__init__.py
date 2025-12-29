@@ -5,3 +5,4 @@ from app.models.city import City
 from app.models.route import Route
 from app.models.route_place import RoutePlace
 from app.models.user import User
+

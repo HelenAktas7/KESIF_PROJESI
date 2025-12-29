@@ -5,6 +5,7 @@ import PlaceHeroGrid from "./PlaceHeroGrid";
 import PlaceInfo from "./PlaceInfo";
 import PlaceMap from "./PlaceMap";
 import RelatedPlaces from "./RelatedPlaces";
+import PlaceGallery from "./PlaceGallery";
 
 export default function PlaceDetail() {
     const { id } = useParams();
@@ -34,6 +35,7 @@ export default function PlaceDetail() {
         <div>
             <PlaceHeroGrid place={place} />
             <PlaceInfo place={place} />
+            <PlaceGallery photos={place.photos?.map(p => p.url)} />
             <PlaceMap place={place} />
             <RelatedPlaces currentPlaceId={place.id} />
         </div>

@@ -65,7 +65,7 @@ export default function Categories() {
         <div>
             <h1 className="text-2xl font-bold mb-6">Kategoriler</h1>
 
-            {/* ➕ Kategori ekleme */}
+
             <div className="flex gap-3 mb-6">
                 <input
                     type="text"
@@ -91,7 +91,6 @@ export default function Categories() {
                 </button>
             </div>
 
-            {/* 📋 Liste */}
             <div className="bg-white rounded-xl shadow-sm divide-y">
                 {categories.map(cat => (
                     <div

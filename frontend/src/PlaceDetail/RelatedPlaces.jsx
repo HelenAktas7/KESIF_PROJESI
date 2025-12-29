@@ -5,19 +5,28 @@ export default function RelatedPlaces({ currentPlaceId }) {
     const [places, setPlaces] = useState([]);
     const sliderRef = useRef(null);
     const intervalRef = useRef(null);
-
     useEffect(() => {
-        fetch("http://localhost:5000/places")
-            .then((res) => res.json())
-            .then((data) => {
-                const filtered = (data.places || []).filter((p) => p.id !== currentPlaceId);
+        fetch("http://localhost:5000/api/places")
+            .then(res => res.json())
+            .then(data => {
+                if (!data.success) {
+                    console.error("API başarısız:", data);
+                    return;
+                }
+
+                const filtered = data.places.filter(
+                    p => p.id !== Number(currentPlaceId)
+                );
+
                 setPlaces(filtered);
-            });
+            })
+            .catch(err => console.error("Places fetch error:", err));
     }, [currentPlaceId]);
+
 
     const getStep = () => {
 
-        return 620;
+        return 460;
     };
 
     const scrollNext = () => {
@@ -56,7 +65,7 @@ export default function RelatedPlaces({ currentPlaceId }) {
         if (intervalRef.current) clearInterval(intervalRef.current);
         intervalRef.current = null;
     };
-
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     useEffect(() => {
 
         if (places.length > 0) startAuto();
@@ -72,7 +81,7 @@ export default function RelatedPlaces({ currentPlaceId }) {
             </div>
 
 
-            <div className="relative group">
+            <div className="relative">
 
                 <button
                     onClick={() => {
